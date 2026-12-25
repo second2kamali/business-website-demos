@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Ladies Salon | Demo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Karla:wght@400;700&display=swap');
+  :root{--plum:#4a1f45;--rose:#f3dbe2;--bg:#fbf7f9;--ink:#2a1a28;--gold:#b98a2f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Karla,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15}
+  section,header,footer{padding:48px 20px}
+  .wrap{max-width:720px;margin:auto}
+  header{background:var(--plum);color:#fff;border-radius:0 0 50% 50% / 0 0 40px 40px}
+  h1{font-size:clamp(2.2rem,9vw,4rem);margin-bottom:12px}
+  h2{font-size:1.8rem;color:var(--plum);margin-bottom:16px}
+  .btn{display:inline-block;margin-top:20px;padding:14px 24px;border-radius:40px;background:var(--rose);color:var(--plum);font-weight:700;text-decoration:none}
+  ul{list-style:none}
+  li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--rose)}
+  li b{color:var(--gold);white-space:nowrap}
+  footer{background:var(--rose);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Noor Ladies Salon</h1>
+    <p>Hair, skin and nails in a calm, ladies-only space.</p>
+    <a class="btn book">Book on WhatsApp</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Services</h2>
+    <ul>
+      <li>Haircut and blow dry <b>AED 60</b></li>
+      <li>Hair colour <b>from AED 150</b></li>
+      <li>Facial <b>AED 100</b></li>
+      <li>Manicure and pedicure <b>AED 80</b></li>
+      <li>Bridal makeup <b>from AED 500</b></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Opening hours</h2>
+    <p>Every day, 11:00 am to 11:00 pm</p>
+  </div>
+</section>
+
+<footer>
+  <h2>Ready for your visit?</h2>
+  <a class="btn book" style="background:var(--plum);color:#fff">Book on WhatsApp</a>
+  <p style="margin-top:20px">Demo website with sample prices</p>
+</footer>
+
+<script>
+  // Yahan apna number likhein (923..., + ke baghair)
+  const number = "920000000000";
+  const text = encodeURIComponent("Hello, I want to book an appointment.");
+  document.querySelectorAll(".book").forEach(a => a.href = `https://wa.me/${number}?text=${text}`);
+</script>
+</body>
+</html>
