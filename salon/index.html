@@ -3,62 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noor Ladies Salon | Demo</title>
+<title>Noor Ladies Salon</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Karla:wght@400;700&display=swap');
-  :root{--plum:#4a1f45;--rose:#f3dbe2;--bg:#fbf7f9;--ink:#2a1a28;--gold:#b98a2f}
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+  :root{
+    --wine:#5a2a4a;
+    --wine-dark:#3f1832;
+    --blush:#efdfe5;
+    --cream:#fbf8f5;
+    --gold:#c69b5b;
+    --ink:#262126;
+    --muted:#756e73;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Karla,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15}
-  section,header,footer{padding:48px 20px}
-  .wrap{max-width:720px;margin:auto}
-  header{background:var(--plum);color:#fff;border-radius:0 0 50% 50% / 0 0 40px 40px}
-  h1{font-size:clamp(2.2rem,9vw,4rem);margin-bottom:12px}
-  h2{font-size:1.8rem;color:var(--plum);margin-bottom:16px}
-  .btn{display:inline-block;margin-top:20px;padding:14px 24px;border-radius:40px;background:var(--rose);color:var(--plum);font-weight:700;text-decoration:none}
-  ul{list-style:none}
-  li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--rose)}
-  li b{color:var(--gold);white-space:nowrap}
-  footer{background:var(--rose);text-align:center}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  img{display:block;width:100%;object-fit:cover}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08}
+  .wrap{max-width:1180px;margin:auto;padding:0 32px}
+
+  nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:"Playfair Display",Georgia,serif;font-size:24px;color:var(--wine);text-decoration:none}
+  .brand span{color:var(--gold)}
+  .nav-btn,.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:4px;font-weight:600;transition:.2s ease}
+  .brand,.service-card img,.detail{transition:color .25s ease,background-color .25s ease,transform .3s ease,box-shadow .3s ease}
+  .nav-btn{padding:10px 18px;border:1px solid var(--wine);color:var(--wine);font-size:14px}
+  .nav-btn:hover{background:var(--wine);color:#fff;transform:translateY(-2px)}
+  .btn:hover{background:var(--wine-dark);box-shadow:0 8px 20px rgba(63,24,50,.2);transform:translateY(-2px)}
+  .brand:hover{color:var(--gold)}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+  .hero{min-height:650px;display:grid;grid-template-columns:46% 54%;background:var(--blush)}
+  .hero-copy{display:flex;align-items:center;justify-content:flex-end;padding:72px 72px 72px 32px}
+  .hero-copy-inner{max-width:510px}
+  .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:600;color:var(--wine)}
+  .eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
+  h1{font-size:clamp(54px,6vw,82px);color:var(--wine-dark);margin-bottom:24px;letter-spacing:-2px}
+  .hero-copy p{max-width:460px;font-size:18px;color:var(--muted);margin-bottom:32px}
+  .btn{padding:16px 24px;background:var(--wine);color:#fff;gap:10px}
+  .hero-image{overflow:hidden;position:relative}
+  .hero-image img{height:100%;object-position:center 38%}
+  .hero-image::after{content:"";position:absolute;inset:0;box-shadow:inset 40px 0 70px rgba(63,24,50,.10)}
+
+  section{padding:96px 0}
+  .section-label{text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:600;color:var(--gold);margin-bottom:12px}
+  h2{font-size:clamp(38px,5vw,58px);color:var(--wine-dark)}
+  .intro-grid{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:60px;margin-bottom:48px}
+  .intro-grid p{max-width:480px;color:var(--muted)}
+
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .service-card{overflow:hidden;background:#fff;border:1px solid #eee6e8;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(63,24,50,.12);border-color:#dfc8d1}
+  .service-card img{height:260px}
+  .service-card:hover img{transform:scale(1.04)}
+  .service-card:last-child{grid-column:auto}
+  .service-info{padding:24px}
+  .service-info h3{font-size:24px;color:var(--wine-dark);margin-bottom:8px}
+  .service-info p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .service-price{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid #eee6e8;font-size:14px}
+  .service-price strong{font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--wine)}
+
+  .experience{background:var(--wine-dark);color:#fff}
+  .experience-grid{display:grid;grid-template-columns:42% 58%;align-items:center;gap:70px}
+  .experience-image img{height:520px}
+  .experience .section-label{color:#ddb77d}
+  .experience h2{color:#fff;margin-bottom:24px}
+  .experience-copy p{color:#d7ccd2;max-width:520px;margin-bottom:30px}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+  .detail{padding:18px 20px;border-left:2px solid var(--gold);background:rgba(255,255,255,.05)}
+  .detail:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+  .detail strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px;margin-bottom:4px}
+  .detail span{font-size:13px;color:#d7ccd2}
+
+  .cta{text-align:center;padding:82px 32px;background:var(--blush)}
+  .cta h2{margin-bottom:14px}
+  .cta p{color:var(--muted);margin-bottom:26px}
+  footer{background:#261520;color:#d8cbd3;text-align:center;padding:26px 20px;font-size:13px}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:auto}
+    .hero-copy{justify-content:flex-start;padding:72px 32px}
+    .hero-copy-inner{max-width:680px}
+    .hero-image img{height:480px}
+    .services-grid{grid-template-columns:1fr 1fr}
+    .experience-grid{grid-template-columns:1fr;gap:44px}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 20px}
+    nav{height:72px}
+    .brand{font-size:20px}
+    .nav-btn{padding:8px 12px}
+    .hero-copy{padding:58px 20px}
+    h1{font-size:48px}
+    .hero-image img{height:380px}
+    section{padding:72px 0}
+    .intro-grid{grid-template-columns:1fr;gap:18px}
+    .services-grid{grid-template-columns:1fr}
+    .service-card img{height:300px}
+    .experience-image img{height:400px}
+    .details{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>Noor Ladies Salon</h1>
-    <p>Hair, skin and nails in a calm, ladies-only space.</p>
-    <a class="btn book">Book on WhatsApp</a>
-  </div>
+  <nav class="wrap">
+    <a class="brand" href="#">Noor <span>Salon</span></a>
+    <a class="nav-btn book" href="#">Book appointment</a>
+  </nav>
 </header>
 
-<section>
-  <div class="wrap">
-    <h2>Services</h2>
-    <ul>
-      <li>Haircut and blow dry <b>AED 60</b></li>
-      <li>Hair colour <b>from AED 150</b></li>
-      <li>Facial <b>AED 100</b></li>
-      <li>Manicure and pedicure <b>AED 80</b></li>
-      <li>Bridal makeup <b>from AED 500</b></li>
-    </ul>
-  </div>
-</section>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-copy-inner">
+        <div class="eyebrow">Ladies Salon</div>
+        <h1>Beauty, thoughtfully created.</h1>
+        <p>A calm and private salon experience for hair, skin and bridal beauty.</p>
+        <a class="btn book" href="#">Book on WhatsApp <span>→</span></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85" alt="Elegant salon interior" />
+    </div>
+  </section>
 
-<section>
-  <div class="wrap">
-    <h2>Opening hours</h2>
-    <p>Every day, 11:00 am to 11:00 pm</p>
-  </div>
-</section>
+  <section>
+    <div class="wrap">
+      <div class="intro-grid">
+        <div>
+          <div class="section-label">Our Services</div>
+          <h2>Made for you</h2>
+        </div>
+        <p>Personal attention, premium products and beautiful results in a welcoming ladies-only setting.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=85" alt="Professional hair styling" />
+          <div class="service-info">
+            <h3>Hair</h3>
+            <p>Cuts, styling and colour tailored to you.</p>
+            <div class="service-price"><span>Haircut &amp; blow dry</span><strong>From AED 60</strong></div>
+          </div>
+        </article>
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85" alt="Relaxing facial treatment" />
+          <div class="service-info">
+            <h3>Skin</h3>
+            <p>Refreshing treatments for a natural glow.</p>
+            <div class="service-price"><span>Signature facial</span><strong>From AED 100</strong></div>
+          </div>
+        </article>
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=85" alt="Professional bridal makeup" />
+          <div class="service-info">
+            <h3>Beauty</h3>
+            <p>Polished makeup for every occasion.</p>
+            <div class="service-price"><span>Bridal makeup</span><strong>From AED 500</strong></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience">
+    <div class="wrap experience-grid">
+      <div class="experience-image">
+        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=800&q=85" alt="Salon treatment room" />
+      </div>
+      <div class="experience-copy">
+        <div class="section-label">The Noor Experience</div>
+        <h2>Come in, relax, leave radiant.</h2>
+        <p>Enjoy thoughtful service, attentive care and a private space designed around your comfort.</p>
+        <div class="details">
+          <div class="detail"><strong>Open Daily</strong><span>11:00 am – 11:00 pm</span></div>
+          <div class="detail"><strong>Personal Care</strong><span>Ladies-only salon experience</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready for your visit?</h2>
+    <p>Reserve your preferred appointment time.</p>
+    <a class="btn book" href="#">Book on WhatsApp <span>→</span></a>
+  </section>
+</main>
 
 <footer>
-  <h2>Ready for your visit?</h2>
-  <a class="btn book" style="background:var(--plum);color:#fff">Book on WhatsApp</a>
-  <p style="margin-top:20px">Demo website with sample prices</p>
+  <p>© 2026 Noor Ladies Salon · Demo website with sample prices</p>
 </footer>
 
 <script>
-  // Yahan apna number likhein (923..., + ke baghair)
   const number = "920000000000";
   const text = encodeURIComponent("Hello, I want to book an appointment.");
   document.querySelectorAll(".book").forEach(a => a.href = `https://wa.me/${number}?text=${text}`);
