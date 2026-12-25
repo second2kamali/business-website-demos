@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Auto Garage | Demo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap');
+  :root{--navy:#10263f;--yellow:#f5b700;--bg:#f2f4f6;--ink:#17202b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Barlow,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  h1,h2{font-family:"Barlow Condensed",Arial,sans-serif;line-height:1.05}
+  .wrap{max-width:900px;margin:auto;padding:0 20px}
+  header{background:var(--navy);color:#fff;padding:70px 0;border-bottom:10px solid var(--yellow)}
+  h1{font-size:clamp(3rem,11vw,5.5rem);margin-bottom:12px}
+  h2{font-size:2.2rem;margin-bottom:20px}
+  .btn{display:inline-block;margin-top:24px;padding:14px 24px;background:var(--yellow);color:var(--ink);font-weight:600;text-decoration:none;border-radius:4px}
+  section{padding:56px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .item{background:#fff;padding:22px;border-left:5px solid var(--yellow)}
+  .item strong{display:block;font-size:1.2rem}
+  footer{background:var(--navy);color:#fff;text-align:center;padding:48px 20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Atlas Auto Garage</h1>
+    <p>Car repair and servicing with a clear quote before work starts.</p>
+    <a class="btn quote" href="#">Get a quote on WhatsApp</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Services</h2>
+    <div class="grid">
+      <div class="item"><strong>Oil change</strong>Engine oil and filter</div>
+      <div class="item"><strong>Brakes</strong>Pads, discs and checks</div>
+      <div class="item"><strong>AC repair</strong>Gas refill and leak check</div>
+      <div class="item"><strong>Battery</strong>Testing and replacement</div>
+      <div class="item"><strong>Diagnostics</strong>Computer fault scan</div>
+      <div class="item"><strong>Denting and painting</strong>Body repair and colour matching</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Opening hours</h2>
+    <p>Monday to Saturday, 8:00 am to 8:00 pm</p>
+  </div>
+</section>
+
+<footer>
+  <h2>Car trouble?</h2>
+  <p>Send us your car model and the problem.</p>
+  <a class="btn quote" href="#">Get a quote on WhatsApp</a>
+  <p style="margin-top:24px">Demo website with sample details</p>
+</footer>
+
+<script>
+  const number = "920000000000"; // apna number
+  const text = encodeURIComponent("Hello, I need a quote. My car model and problem: ");
+  document.querySelectorAll(".quote").forEach(a => a.href = `https://wa.me/${number}?text=${text}`);
+</script>
+</body>
+</html>
