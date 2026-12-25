@@ -1,68 +1,663 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas Auto Garage | Demo</title>
+<title>Atlas Auto Garage | Car Repair & Servicing</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap');
-  :root{--navy:#10263f;--yellow:#f5b700;--bg:#f2f4f6;--ink:#17202b}
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap');
+  :root{
+    --navy:#171717;
+    --navy-dark:#090909;
+    --yellow:#d4ad68;
+    --yellow-hover:#e8c58a;
+    --bg:#101010;
+    --surface:#1b1b1b;
+    --ink:#f5f5f5;
+    --muted:#a3a3a3;
+    --border:#333333;
+    --radius:12px;
+    --shadow:0 12px 35px rgba(0,0,0,.25);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{font-family:Barlow,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  h1,h2{font-family:"Barlow Condensed",Arial,sans-serif;line-height:1.05}
-  .wrap{max-width:900px;margin:auto;padding:0 20px}
-  header{background:var(--navy);color:#fff;padding:70px 0;border-bottom:10px solid var(--yellow)}
-  h1{font-size:clamp(3rem,11vw,5.5rem);margin-bottom:12px}
-  h2{font-size:2.2rem;margin-bottom:20px}
-  .btn{display:inline-block;margin-top:24px;padding:14px 24px;background:var(--yellow);color:var(--ink);font-weight:600;text-decoration:none;border-radius:4px}
-  section{padding:56px 0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .item{background:#fff;padding:22px;border-left:5px solid var(--yellow)}
-  .item strong{display:block;font-size:1.2rem}
-  footer{background:var(--navy);color:#fff;text-align:center;padding:48px 20px}
+  html[lang="ar"] body{font-family:Tahoma,Arial,sans-serif}
+  h1,h2,h3{font-family:"Barlow Condensed",Arial,sans-serif;line-height:1.05;letter-spacing:.01em}
+  .wrap{max-width:1040px;margin:auto;padding:0 20px}
+
+  /* Top Nav */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(9,9,9,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
+  .brand{color:#fff;font-family:"Barlow Condensed",Arial,sans-serif;font-size:1.5rem;font-weight:800;text-decoration:none}
+  .brand span{color:var(--yellow)}
+  .nav-links{display:flex;gap:20px;list-style:none}
+  .nav-links a{color:#dce5ef;text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--yellow)}
+  .nav-cta{padding:8px 14px;background:var(--yellow);color:#171717;border-radius:5px;text-decoration:none;font-weight:700;font-size:.9rem}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .lang-toggle{padding:7px 10px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:5px;font:inherit;font-weight:700;cursor:pointer}
+
+  /* Hero + Image Transitions */
+  header{
+    position:relative;overflow:hidden;
+    background:var(--navy-dark);color:#fff;
+    padding:92px 0 84px;border-bottom:8px solid var(--yellow);
+  }
+  .hero-slides{position:absolute;inset:0;z-index:0}
+  .hero-slide{
+    position:absolute;inset:0;
+    background-size:cover;background-position:center;
+    opacity:0;transform:scale(1.06);
+    transition:opacity 1.2s ease, transform 6s ease;
+  }
+  .hero-slide.active{opacity:.38;transform:scale(1)}
+  .hero-overlay{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(90deg,rgba(9,9,9,.92) 0%,rgba(16,16,16,.76) 55%,rgba(16,16,16,.45) 100%);
+  }
+  .hero-content{position:relative;z-index:2;max-width:680px}
+  .badge{
+    display:inline-block;padding:5px 12px;border-radius:999px;
+    background:rgba(245,183,0,.16);border:1px solid rgba(245,183,0,.5);
+    color:var(--yellow);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    margin-bottom:14px;
+  }
+  h1{font-size:clamp(3.2rem,9vw,5.4rem);margin-bottom:14px}
+  .hero-sub{font-size:1.15rem;color:#e5ecf3;max-width:560px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-block;padding:13px 22px;background:var(--yellow);color:#171717;
+    font-weight:700;text-decoration:none;border-radius:6px;border:none;cursor:pointer;
+    transition:transform .18s ease, background .2s ease;
+  }
+  .btn:hover{background:var(--yellow-hover);transform:translateY(-1px)}
+  .btn-ghost{
+    background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:none}
+
+  .slide-dots{display:flex;gap:8px;margin-top:28px}
+  .slide-dots button{
+    width:28px;height:5px;border:none;border-radius:99px;
+    background:rgba(255,255,255,.35);cursor:pointer;transition:all .25s ease;
+  }
+  .slide-dots button.active{width:46px;background:var(--yellow)}
+
+  /* Trust Strip */
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px;margin-top:-34px;position:relative;z-index:5;
+  }
+  .stat{
+    background:var(--surface);padding:18px 20px;border-radius:var(--radius);
+    box-shadow:var(--shadow);border-top:4px solid var(--yellow);
+  }
+  .stat strong{display:block;font-family:"Barlow Condensed",Arial,sans-serif;font-size:1.9rem;color:var(--yellow)}
+  .stat span{font-size:.9rem;color:var(--muted)}
+
+  section{padding:64px 0}
+  h2{font-size:2.4rem;margin-bottom:8px;color:var(--ink)}
+  .sec-lead{color:var(--muted);margin-bottom:26px;max-width:640px}
+
+  /* Services + Hover Image Transition */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .card{
+    background:var(--surface);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);border-bottom:4px solid var(--yellow);
+    display:flex;flex-direction:column;
+  }
+  .card-media{position:relative;height:175px;overflow:hidden;background:var(--navy)}
+  .card-media img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .55s cubic-bezier(.22,1,.36,1), filter .4s ease;
+  }
+  .card:hover .card-media img{transform:scale(1.08);filter:brightness(1.05)}
+  .card-body{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .card-body h3{font-size:1.45rem;color:var(--ink);margin-bottom:6px}
+  .card-body p{font-size:.95rem;color:var(--muted)}
+  .price-tag{margin-top:14px;font-size:.88rem;font-weight:700;color:var(--yellow)}
+
+  /* Process / Why Us */
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .panel{background:var(--surface);padding:26px;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .steps{list-style:none;counter-reset:step}
+  .steps li{
+    counter-increment:step;position:relative;padding-left:44px;margin-bottom:16px;
+  }
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{
+    content:counter(step);position:absolute;left:0;top:2px;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--navy);color:var(--yellow);
+    font-weight:700;font-size:.9rem;display:grid;place-items:center;
+  }
+
+  /* Quote Form */
+  .quote-box{
+    display:grid;grid-template-columns:1.2fr .8fr;gap:24px;
+    background:var(--surface);padding:28px;border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+  input,select,textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:6px;
+    font-family:inherit;font-size:.95rem;background:#fafbfd;
+  }
+  textarea{min-height:92px;resize:vertical}
+  .full{grid-column:1 / -1}
+  .info-card{
+    background:var(--navy);color:#fff;padding:24px;border-radius:var(--radius);
+    display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  }
+  .info-card h3{color:var(--yellow);font-size:1.6rem}
+  .info-list{list-style:none;font-size:.95rem;display:grid;gap:10px}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .review{background:var(--surface);padding:20px;border-radius:var(--radius);border-left:4px solid var(--yellow);box-shadow:var(--shadow)}
+  .review p{font-size:.95rem;margin-bottom:10px}
+  .review strong{font-size:.9rem;color:var(--yellow)}
+  .contact-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:10px}
+  .contact-fab a{display:flex;align-items:center;gap:9px;padding:12px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s ease}
+  .contact-fab a:hover{transform:translateY(-2px)}
+  .contact-fab svg{width:20px;height:20px;flex:none}
+  .contact-wa{background:#178c51}.contact-call{background:#252525;border:1px solid rgba(255,255,255,.2)}
+  [dir="rtl"] .hero-content{text-align:right;margin-right:0;margin-left:auto}
+  [dir="rtl"] .hero-overlay{background:linear-gradient(270deg,rgba(9,9,9,.92) 0%,rgba(16,16,16,.76) 55%,rgba(16,16,16,.45) 100%)}
+  [dir="rtl"] .steps li{padding-left:0;padding-right:44px}
+  [dir="rtl"] .steps li::before{left:auto;right:0}
+  [dir="rtl"] .review{border-left:0;border-right:4px solid var(--yellow)}
+  [dir="rtl"] .contact-fab{right:auto;left:20px}
+
+  footer{background:var(--navy-dark);color:#dce5ef;padding:44px 0;border-top:6px solid var(--yellow)}
+  .foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+
+  @media (max-width:780px){
+    .nav-links{display:none}
+    .quote-box{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .nav-cta{display:none}
+    .nav-inner{gap:8px}
+    .brand{font-size:1.3rem}
+    .contact-fab{right:12px;bottom:12px}
+    [dir="rtl"] .contact-fab{right:auto;left:12px}
+    .contact-fab a{padding:11px 13px}
+    .contact-fab .contact-label{display:none}
+    .contact-fab a{width:48px;height:48px;justify-content:center;padding:0}
+    .contact-fab svg{width:23px;height:23px}
+  }
 </style>
 </head>
 <body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#">Atlas <span>Auto</span></a>
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="navServices">Services</a></li>
+      <li><a href="#process" data-i18n="navProcess">How It Works</a></li>
+      <li><a href="#quote" data-i18n="navQuote">Book / Quote</a></li>
+      <li><a href="#reviews" data-i18n="navReviews">Reviews</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="languageToggle" type="button" aria-label="Switch language">العربية</button>
+      <a class="nav-cta" href="#quote" data-i18n="instantQuote">Instant Quote</a>
+    </div>
+  </div>
+</nav>
+
 <header>
-  <div class="wrap">
-    <h1>Atlas Auto Garage</h1>
-    <p>Car repair and servicing with a clear quote before work starts.</p>
-    <a class="btn quote" href="#">Get a quote on WhatsApp</a>
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1400&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="wrap hero-content">
+    <span class="badge" data-i18n="heroBadge">Transparent Pricing • Certified Mechanics</span>
+    <h1 data-i18n="heroTitle">Atlas Auto Garage</h1>
+    <p class="hero-sub" data-i18n="heroDescription">Car repair, diagnostics, and servicing with a clear written quote before a single wrench turns.</p>
+    <div class="hero-actions">
+      <a class="btn quote" href="#quote" data-i18n="heroWhatsapp">Get a quote on WhatsApp</a>
+      <a class="btn btn-ghost" href="#services" data-i18n="heroServices">Explore Services</a>
+    </div>
+    <div class="slide-dots" role="tablist" aria-label="Hero slides">
+      <button class="active" data-slide="0" aria-label="Slide 1"></button>
+      <button data-slide="1" aria-label="Slide 2"></button>
+      <button data-slide="2" aria-label="Slide 3"></button>
+    </div>
   </div>
 </header>
 
-<section>
+<div class="wrap stats">
+  <div class="stat"><strong data-i18n="statSameDay">Same-Day</strong><span data-i18n="statService">Routine service &amp; diagnostics</span></div>
+  <div class="stat"><strong data-i18n="statWarranty">6-Month</strong><span data-i18n="statWarrantyText">Parts &amp; workmanship warranty</span></div>
+  <div class="stat"><strong data-i18n="statUpfront">Upfront</strong><span data-i18n="statUpfrontText">Approval required before repair</span></div>
+  <div class="stat"><strong data-i18n="statHours">Mon–Sat</strong><span data-i18n="statHoursText">8:00 AM – 8:00 PM open hours</span></div>
+</div>
+
+<section id="beforeafter">
   <div class="wrap">
-    <h2>Services</h2>
-    <div class="grid">
-      <div class="item"><strong>Oil change</strong>Engine oil and filter</div>
-      <div class="item"><strong>Brakes</strong>Pads, discs and checks</div>
-      <div class="item"><strong>AC repair</strong>Gas refill and leak check</div>
-      <div class="item"><strong>Battery</strong>Testing and replacement</div>
-      <div class="item"><strong>Diagnostics</strong>Computer fault scan</div>
-      <div class="item"><strong>Denting and painting</strong>Body repair and colour matching</div>
+    <h2 data-i18n="beforeAfterTitle">Before and After</h2>
+    <p class="sec-lead" data-i18n="beforeAfterDescription">Drag to compare</p>
+    <style>
+      .ba{--pos:50%;position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#171717;box-shadow:var(--shadow);isolation:isolate}
+      .ba img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+      .ba .old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+      .ba-line{position:absolute;z-index:2;top:0;bottom:0;left:var(--pos);width:3px;background:var(--yellow);transform:translateX(-50%);pointer-events:none}
+      .ba-handle{position:absolute;z-index:3;top:50%;left:var(--pos);display:grid;width:64px;height:64px;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--yellow);box-shadow:0 3px 18px rgba(0,0,0,.55);color:#171717;transform:translate(-50%,-50%);pointer-events:none}
+      .ba-handle svg{width:38px;height:38px}
+      .ba input{position:absolute;z-index:4;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;direction:ltr;touch-action:pan-y}
+      .ba input:focus-visible~.ba-handle{outline:4px solid #fff;outline-offset:5px}
+      .ba-label{position:absolute;z-index:2;top:16px;padding:7px 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(9,9,9,.78);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+      .ba-label.before{left:16px}.ba-label.after{right:16px}
+      .ba.is-hinting .old{transition:clip-path .45s ease}
+      .ba.is-hinting .ba-line,.ba.is-hinting .ba-handle{transition:left .45s ease}
+      @media(max-width:600px){.ba{aspect-ratio:4/3}.ba-handle{width:56px;height:56px}.ba-handle svg{width:34px;height:34px}.ba-label{top:12px;padding:6px 10px;font-size:.75rem}.ba-label.before{left:12px}.ba-label.after{right:12px}}
+      @media(prefers-reduced-motion:reduce){.ba.is-hinting .old,.ba.is-hinting .ba-line,.ba.is-hinting .ba-handle{transition:none}}
+    </style>
+    <div class="ba" id="carComparison">
+      <img src="images/after.jpg" alt="Car after repair">
+      <img class="old" src="images/before.jpg" alt="Damaged car before repair">
+      <span class="ba-label before" data-i18n="beforeLabel">Before</span>
+      <span class="ba-label after" data-i18n="afterLabel">After</span>
+      <div class="ba-line" aria-hidden="true"></div>
+      <input id="comparisonSlider" type="range" min="0" max="100" value="50" aria-label="Drag to compare the before and after images" data-i18n-aria="sliderLabel">
+      <span class="ba-handle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 8-4 4 4 4M7 12h5m1 0h5m-4-4 4 4-4 4"/></svg>
+      </span>
     </div>
   </div>
 </section>
 
-<section>
+<section id="services">
   <div class="wrap">
-    <h2>Opening hours</h2>
-    <p>Monday to Saturday, 8:00 am to 8:00 pm</p>
+    <h2 data-i18n="servicesTitle">Services</h2>
+    <p class="sec-lead" data-i18n="servicesDescription">Hover any service card to preview our bay work. Every job includes a multi-point safety check.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-media"><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=900&q=80" alt="Engine oil change service"></div>
+        <div class="card-body">
+          <div><h3 data-i18n="serviceOil">Oil change</h3><p data-i18n="serviceOilDescription">Synthetic or mineral engine oil, OEM filter replacement, and fluid top-up.</p></div>
+          <div class="price-tag" data-i18n="serviceOilTime">Est. 45 mins</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=80" alt="Brake disc and pad inspection"></div>
+        <div class="card-body">
+          <div><h3 data-i18n="serviceBrakes">Brakes</h3><p data-i18n="serviceBrakesDescription">Brake pads, discs, caliper servicing, and pedal-feel road testing.</p></div>
+          <div class="price-tag" data-i18n="serviceBrakesTag">Safety priority</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80" alt="Car climate control and AC servicing"></div>
+        <div class="card-body">
+          <div><h3 data-i18n="serviceAc">AC repair</h3><p data-i18n="serviceAcDescription">Refrigerant recharge, UV leak inspection, compressor &amp; cabin filter care.</p></div>
+          <div class="price-tag" data-i18n="serviceAcTag">Cooling check included</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80" alt="Battery load test and replacement"></div>
+        <div class="card-body">
+          <div><h3 data-i18n="serviceBattery">Battery</h3><p data-i18n="serviceBatteryDescription">Load testing, alternator check, terminal cleaning, and fresh battery install.</p></div>
+          <div class="price-tag" data-i18n="serviceBatteryTag">Free test in bay</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&q=80" alt="OBD computer fault diagnostics"></div>
+        <div class="card-body">
+          <div><h3 data-i18n="serviceDiagnostics">Diagnostics</h3><p data-i18n="serviceDiagnosticsDescription">OBD-II fault scanning, live sensor readings, and root-cause report.</p></div>
+          <div class="price-tag" data-i18n="serviceDiagnosticsTag">Clear fault printout</div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80" alt="Auto body denting and paint booth"></div>
+        <div class="card-body">
+          <div><h3 data-i18n="serviceBody">Denting and painting</h3><p data-i18n="serviceBodyDescription">Panel straightening, filler prep, spectrophotometer paint matching, and clear coat.</p></div>
+          <div class="price-tag" data-i18n="serviceBodyTag">Color-matched finish</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap two-col">
+    <div class="panel">
+      <h2 data-i18n="processTitle">How It Works</h2>
+      <p class="sec-lead" data-i18n="processDescription">Built for drivers who hate surprise bills at pickup.</p>
+      <ol class="steps">
+        <li data-i18n="processStepOne">Share car &amp; symptom: Send make, model, year, and issue via WhatsApp or the form.</li>
+        <li data-i18n="processStepTwo">Bay inspection &amp; quote: We inspect and send itemized labor + parts options.</li>
+        <li data-i18n="processStepThree">Approve &amp; repair: Work starts only after your green light; old parts shown on request.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2 data-i18n="benefitsTitle">What Every Garage Needs</h2>
+      <p class="sec-lead" data-i18n="benefitsDescription">Essential business touchpoints included on this page.</p>
+      <ul class="steps">
+        <li data-i18n="benefitOne">Emergency / Breakdown CTA: Direct WhatsApp quote pre-filled with vehicle details.</li>
+        <li data-i18n="benefitTwo">Service Proof: Warranty terms and clear turnaround expectations.</li>
+        <li data-i18n="benefitThree">Location &amp; Hours: Easy-to-find bay hours and appointment booking.</li>
+        <li data-i18n="benefitFour">Social Proof: Real local customer feedback before committing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap">
+    <h2 data-i18n="quoteTitle">Request a Quote or Bay Slot</h2>
+    <p class="sec-lead" data-i18n="quoteDescription">Fill your car details below to open a pre-filled WhatsApp quote—no guessing required.</p>
+    <div class="quote-box">
+      <form id="quoteForm" class="form-grid">
+        <div>
+          <label for="carModel" data-i18n="formCarLabel">Car Make &amp; Model</label>
+          <input id="carModel" type="text" placeholder="e.g. Toyota Corolla 2020" data-i18n-placeholder="formCarPlaceholder" required>
+        </div>
+        <div>
+          <label for="serviceType" data-i18n="formServiceLabel">Service Needed</label>
+          <select id="serviceType">
+            <option data-i18n="serviceOil">Oil change</option>
+            <option data-i18n="serviceBrakes">Brakes</option>
+            <option data-i18n="serviceAc">AC repair</option>
+            <option data-i18n="serviceBattery">Battery</option>
+            <option data-i18n="serviceDiagnostics">Diagnostics</option>
+            <option data-i18n="serviceBody">Denting and painting</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="problem" data-i18n="formProblemLabel">Problem / Notes</label>
+          <textarea id="problem" placeholder="Noise when braking, AC not cooling, check engine light..." data-i18n-placeholder="formProblemPlaceholder"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn" type="submit" data-i18n="formSubmit">Send Quote Request on WhatsApp</button>
+        </div>
+      </form>
+
+      <aside class="info-card">
+        <div>
+          <h3 data-i18n="workshopTitle">Workshop Info</h3>
+          <ul class="info-list">
+            <li data-i18n="workshopHours">Hours: Mon–Sat, 8:00 AM – 8:00 PM</li>
+            <li data-i18n="workshopEmergency">Emergency Tow / Jump: Call or WhatsApp bay desk</li>
+            <li data-i18n="workshopPayment">Payment: Cash, bank transfer, card</li>
+          </ul>
+        </div>
+        <a class="btn quote" href="#" style="text-align:center;margin-top:0" data-i18n="directWhatsapp">Direct WhatsApp Chat</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2 data-i18n="reviewsTitle">Customer Reviews</h2>
+    <div class="reviews">
+      <div class="review"><p data-i18n="reviewOne">"Sent a video of my brake squeal on WhatsApp, got a fair quote in 15 minutes, and picked it up the same evening."</p><strong>— Tariq M., Honda Civic</strong></div>
+      <div class="review"><p data-i18n="reviewTwo">"Replaced my AC compressor and kept the old part to show me why it failed. Zero hidden charges."</p><strong>— Sana K., Suzuki Swift</strong></div>
+      <div class="review"><p data-i18n="reviewThree">"Cleanest paint match on my rear bumper after a minor parking scrape."</p><strong>— Bilal R., Kia Sportage</strong></div>
+    </div>
   </div>
 </section>
 
 <footer>
-  <h2>Car trouble?</h2>
-  <p>Send us your car model and the problem.</p>
-  <a class="btn quote" href="#">Get a quote on WhatsApp</a>
-  <p style="margin-top:24px">Demo website with sample details</p>
+  <div class="wrap foot-inner">
+    <div>
+      <strong style="color:#fff;font-size:1.2rem">Atlas Auto Garage</strong>
+      <p style="font-size:.9rem" data-i18n="footerNote">Demo website with sample details • Update contact number before launch</p>
+    </div>
+    <a class="btn quote" href="#" data-i18n="footerWhatsapp">Get a quote on WhatsApp</a>
+  </div>
 </footer>
 
+<div class="contact-fab" aria-label="Contact options" data-i18n-aria="contactGroup">
+  <a class="contact-wa quote" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i18n-aria="contactWhatsapp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.79 11.79 0 0 0 12.13 0C5.6 0 .28 5.31.28 11.84c0 2.09.55 4.14 1.59 5.95L.18 24l6.37-1.67a11.85 11.85 0 0 0 5.58 1.42h.01c6.53 0 11.85-5.31 11.85-11.84a11.8 11.8 0 0 0-3.47-8.43ZM12.14 21.73a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.78.99 1.01-3.68-.23-.38a9.86 9.86 0 0 1-1.52-5.23c0-5.45 4.45-9.89 9.91-9.89a9.84 9.84 0 0 1 7.01 2.9 9.83 9.83 0 0 1 2.9 7.01c0 5.45-4.45 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.48.71.31 1.27.49 1.7.62.72.23 1.37.2 1.88.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span class="contact-label" data-i18n="contactWhatsappLabel">WhatsApp us</span>
+  </a>
+  <a class="contact-call" href="tel:+920000000000" aria-label="Call the garage at +92 000 0000000" data-i18n-aria="contactCall">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.56 3.57a1 1 0 0 1-.25 1.02l-2.19 2.2Z"/></svg>
+    <span class="contact-label" data-i18n="contactCallLabel">Call +92 000 0000000</span>
+  </a>
+</div>
+
 <script>
-  const number = "920000000000"; // apna number
-  const text = encodeURIComponent("Hello, I need a quote. My car model and problem: ");
-  document.querySelectorAll(".quote").forEach(a => a.href = `https://wa.me/${number}?text=${text}`);
+  const number = "920000000000";
+  const translations = {
+    navServices: ["Services", "الخدمات"],
+    navProcess: ["How It Works", "كيف نعمل"],
+    navQuote: ["Book / Quote", "احجز / اطلب عرض سعر"],
+    navReviews: ["Reviews", "آراء العملاء"],
+    instantQuote: ["Instant Quote", "عرض سعر سريع"],
+    heroBadge: ["Transparent Pricing • Certified Mechanics", "أسعار واضحة • فنيون معتمدون"],
+    heroTitle: ["Atlas Auto Garage", "أطلس لصيانة السيارات"],
+    heroDescription: ["Car repair, diagnostics, and servicing with a clear written quote before a single wrench turns.", "إصلاح السيارات وفحصها وصيانتها، مع عرض سعر واضح قبل بدء أي عمل."],
+    heroWhatsapp: ["Get a quote on WhatsApp", "اطلب عرض سعر عبر واتساب"],
+    heroServices: ["Explore Services", "اكتشف خدماتنا"],
+    statSameDay: ["Same-Day", "في نفس اليوم"],
+    statService: ["Routine service & diagnostics", "الصيانة الدورية وفحص الأعطال"],
+    statWarranty: ["6-Month", "٦ أشهر"],
+    statWarrantyText: ["Parts & workmanship warranty", "ضمان على القطع وجودة العمل"],
+    statUpfront: ["Upfront", "بكل وضوح"],
+    statUpfrontText: ["Approval required before repair", "موافقتك مطلوبة قبل الإصلاح"],
+    statHours: ["Mon–Sat", "الاثنين–السبت"],
+    statHoursText: ["8:00 AM – 8:00 PM open hours", "ساعات العمل ٨ صباحًا – ٨ مساءً"],
+    beforeAfterTitle: ["Before and After", "قبل وبعد الإصلاح"],
+    beforeAfterDescription: ["Drag to compare", "اسحب للمقارنة"],
+    beforeLabel: ["Before", "قبل"],
+    afterLabel: ["After", "بعد"],
+    sliderLabel: ["Drag to compare the before and after images", "اسحب لمقارنة الصور قبل الإصلاح وبعده"],
+    servicesTitle: ["Services", "خدماتنا"],
+    servicesDescription: ["Hover any service card to preview our bay work. Every job includes a multi-point safety check.", "تعرّف على خدماتنا. يشمل كل عمل فحصًا شاملًا لنقاط السلامة."],
+    serviceOil: ["Oil change", "تغيير الزيت"],
+    serviceOilDescription: ["Synthetic or mineral engine oil, OEM filter replacement, and fluid top-up.", "زيت محرك مناسب، وتبديل الفلتر، وفحص السوائل."],
+    serviceOilTime: ["Est. 45 mins", "المدة التقريبية: ٤٥ دقيقة"],
+    serviceBrakes: ["Brakes", "الفرامل"],
+    serviceBrakesDescription: ["Brake pads, discs, caliper servicing, and pedal-feel road testing.", "فحص وتبديل الفحمات والأقراص، وصيانة الكليبر."],
+    serviceBrakesTag: ["Safety priority", "السلامة أولويتنا"],
+    serviceAc: ["AC repair", "صيانة المكيّف"],
+    serviceAcDescription: ["Refrigerant recharge, UV leak inspection, compressor & cabin filter care.", "تعبئة الغاز، وفحص التسرب، وصيانة الضاغط وفلتر المقصورة."],
+    serviceAcTag: ["Cooling check included", "يشمل فحص التبريد"],
+    serviceBattery: ["Battery", "البطارية"],
+    serviceBatteryDescription: ["Load testing, alternator check, terminal cleaning, and fresh battery install.", "فحص البطارية والدينامو وتنظيف الأقطاب والتركيب."],
+    serviceBatteryTag: ["Free test in bay", "فحص مجاني في الورشة"],
+    serviceDiagnostics: ["Diagnostics", "فحص الأعطال"],
+    serviceDiagnosticsDescription: ["OBD-II fault scanning, live sensor readings, and root-cause report.", "فحص OBD-II وقراءة الحساسات وتحديد سبب العطل."],
+    serviceDiagnosticsTag: ["Clear fault printout", "تقرير واضح عن الأعطال"],
+    serviceBody: ["Denting and painting", "إصلاح الصدمات والطلاء"],
+    serviceBodyDescription: ["Panel straightening, filler prep, spectrophotometer paint matching, and clear coat.", "تعديل الهيكل وتجهيز السطح ومطابقة اللون والطلاء النهائي."],
+    serviceBodyTag: ["Color-matched finish", "مطابقة دقيقة للون"],
+    processTitle: ["How It Works", "كيف نعمل"],
+    processDescription: ["Built for drivers who hate surprise bills at pickup.", "خدمة واضحة بلا تكاليف مفاجئة عند استلام السيارة."],
+    processStepOne: ["<strong>Share car &amp; symptom:</strong> Send make, model, year, and issue via WhatsApp or the form.", "<strong>أرسل بيانات السيارة والعطل:</strong> أرسل النوع والموديل والسنة ووصف المشكلة عبر واتساب أو النموذج."],
+    processStepTwo: ["<strong>Bay inspection &amp; quote:</strong> We inspect and send itemized labor + parts options.", "<strong>الفحص وعرض السعر:</strong> نفحص السيارة ونرسل تفاصيل الأجور والقطع."],
+    processStepThree: ["<strong>Approve &amp; repair:</strong> Work starts only after your green light; old parts shown on request.", "<strong>موافقتك ثم الإصلاح:</strong> لا نبدأ العمل قبل موافقتك، ويمكنك طلب رؤية القطع القديمة."],
+    benefitsTitle: ["What Every Garage Needs", "خدمة موثوقة من البداية للنهاية"],
+    benefitsDescription: ["Essential business touchpoints included on this page.", "كل ما تحتاجه لحجز الخدمة والتواصل معنا."],
+    benefitOne: ["<strong>Breakdown help:</strong> Send your vehicle details directly on WhatsApp.", "<strong>مساعدة الأعطال:</strong> أرسل بيانات السيارة مباشرة عبر واتساب."],
+    benefitTwo: ["<strong>Service guarantee:</strong> Clear warranty terms and turnaround expectations.", "<strong>ضمان الخدمة:</strong> شروط ضمان ومدة إنجاز واضحة."],
+    benefitThree: ["<strong>Hours &amp; booking:</strong> Find opening hours and request an appointment.", "<strong>الدوام والحجز:</strong> اطّلع على ساعات العمل واطلب موعدًا."],
+    benefitFour: ["<strong>Customer reviews:</strong> Read customer feedback before you book.", "<strong>آراء العملاء:</strong> تعرّف على تجارب العملاء قبل الحجز."],
+    quoteTitle: ["Request a Quote or Bay Slot", "اطلب عرض سعر أو احجز موعدًا"],
+    quoteDescription: ["Fill your car details below to open a pre-filled WhatsApp quote—no guessing required.", "أدخل بيانات سيارتك لفتح رسالة واتساب جاهزة بطلب عرض سعر."],
+    formCarLabel: ["Car Make & Model", "نوع السيارة والموديل"],
+    formCarPlaceholder: ["e.g. Toyota Corolla 2020", "مثال: تويوتا كورولا 2020"],
+    formServiceLabel: ["Service Needed", "الخدمة المطلوبة"],
+    formProblemLabel: ["Problem / Notes", "وصف المشكلة / ملاحظات"],
+    formProblemPlaceholder: ["Noise when braking, AC not cooling, check engine light...", "صوت عند الفرملة، المكيّف لا يبرّد، لمبة المحرك..."],
+    formSubmit: ["Send Quote Request on WhatsApp", "أرسل طلب عرض السعر عبر واتساب"],
+    workshopTitle: ["Workshop Info", "معلومات الورشة"],
+    workshopHours: ["<strong>Hours:</strong> Mon–Sat, 8:00 AM – 8:00 PM", "<strong>الدوام:</strong> الاثنين–السبت، ٨ صباحًا – ٨ مساءً"],
+    workshopEmergency: ["<strong>Breakdown help:</strong> Call or WhatsApp the workshop", "<strong>المساعدة عند العطل:</strong> اتصل بنا أو راسلنا عبر واتساب"],
+    workshopPayment: ["<strong>Payment:</strong> Cash, bank transfer, card", "<strong>الدفع:</strong> نقدًا أو تحويلًا بنكيًا أو بالبطاقة"],
+    directWhatsapp: ["Direct WhatsApp Chat", "تواصل معنا عبر واتساب"],
+    reviewsTitle: ["Customer Reviews", "آراء العملاء"],
+    reviewOne: ["&quot;Sent a video of my brake squeal on WhatsApp, got a fair quote in 15 minutes, and picked it up the same evening.&quot;", "&quot;أرسلت فيديو لصوت الفرامل عبر واتساب، وصلني عرض سعر مناسب خلال ١٥ دقيقة واستلمت السيارة في المساء.&quot;"],
+    reviewTwo: ["&quot;Replaced my AC compressor and kept the old part to show me why it failed. Zero hidden charges.&quot;", "&quot;بدّلوا ضاغط المكيّف وأروني القطعة القديمة وسبب العطل. لا توجد أي رسوم مخفية.&quot;"],
+    reviewThree: ["&quot;Cleanest paint match on my rear bumper after a minor parking scrape.&quot;", "&quot;مطابقة لون ممتازة للصدام الخلفي بعد خدش بسيط أثناء الوقوف.&quot;"],
+    footerNote: ["Demo website with sample details • Update contact number before launch", "موقع تجريبي ببيانات افتراضية • حدّث رقم التواصل قبل النشر"],
+    footerWhatsapp: ["Get a quote on WhatsApp", "اطلب عرض سعر عبر واتساب"],
+    contactWhatsapp: ["Chat on WhatsApp", "تواصل عبر واتساب"],
+    contactCall: ["Call the garage at +92 000 0000000", "اتصل بالورشة على ‎+92 000 0000000"],
+    contactGroup: ["Contact options", "خيارات التواصل"],
+    contactWhatsappLabel: ["WhatsApp us", "راسلنا واتساب"],
+    contactCallLabel: ["Call +92 000 0000000", "اتصل ‎+92 000 0000000"]
+  };
+  const richTranslations = new Set([
+    "processStepOne", "processStepTwo", "processStepThree",
+    "benefitOne", "benefitTwo", "benefitThree", "benefitFour",
+    "workshopHours", "workshopEmergency", "workshopPayment",
+    "reviewOne", "reviewTwo", "reviewThree"
+  ]);
+  let language = "en";
+
+  function setLanguage(nextLanguage) {
+    language = nextLanguage;
+    const languageIndex = language === "ar" ? 1 : 0;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    document.title = language === "ar"
+      ? "أطلس لصيانة السيارات | إصلاح وخدمة السيارات"
+      : "Atlas Auto Garage | Car Repair & Servicing";
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      const value = translations[key][languageIndex];
+      if (richTranslations.has(key)) {
+        element.innerHTML = value;
+      } else {
+        element.textContent = value;
+      }
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      element.placeholder = translations[element.dataset.i18nPlaceholder][languageIndex];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+      element.setAttribute("aria-label", translations[element.dataset.i18nAria][languageIndex]);
+    });
+    document.querySelectorAll("a.quote").forEach(anchor => {
+      anchor.href = buildWaUrl();
+    });
+    document.getElementById("languageToggle").textContent = language === "en" ? "العربية" : "English";
+    document.getElementById("languageToggle").setAttribute(
+      "aria-label",
+      language === "en" ? "Switch to Arabic" : "Switch to English"
+    );
+  }
+
+  document.getElementById("languageToggle").addEventListener("click", () => {
+    setLanguage(language === "en" ? "ar" : "en");
+  });
+  setLanguage("en");
+
+  function buildWaUrl(customText) {
+    const defaultMessage = language === "ar"
+      ? "مرحبًا، أحتاج إلى عرض سعر. نوع سيارتي والمشكلة:"
+      : "Hello, I need a quote. My car model and problem: ";
+    const msg = encodeURIComponent(customText || defaultMessage);
+    return `https://wa.me/${number}?text=${msg}`;
+  }
+
+  document.querySelectorAll("a.quote").forEach(a => {
+    a.href = buildWaUrl();
+  });
+  document.querySelector(".contact-call").href = `tel:+${number}`;
+
+  document.getElementById("quoteForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const car = document.getElementById("carModel").value.trim();
+    const service = document.getElementById("serviceType").value;
+    const problem = document.getElementById("problem").value.trim();
+    const text = language === "ar"
+      ? `مرحبًا، أحتاج إلى عرض سعر.\nالسيارة: ${car}\nالخدمة: ${service}\nالتفاصيل: ${problem || "لا توجد"}`
+      : `Hello Atlas Auto Garage, I need a quote.\nCar: ${car}\nService: ${service}\nDetails: ${problem || "N/A"}`;
+    window.open(buildWaUrl(text), "_blank", "noopener");
+  });
+
+  const comparisonSlider = document.getElementById("comparisonSlider");
+  const comparisonFrame = document.getElementById("carComparison");
+  let hintTimers = [];
+  let hintStarted = false;
+  let hintCancelled = false;
+
+  function updateComparison() {
+    comparisonFrame.style.setProperty("--pos", `${comparisonSlider.value}%`);
+  }
+
+  function cancelComparisonHint() {
+    hintCancelled = true;
+    hintTimers.forEach(window.clearTimeout);
+    hintTimers = [];
+    comparisonFrame.classList.remove("is-hinting");
+  }
+
+  comparisonSlider.addEventListener("input", updateComparison);
+  ["pointerdown", "touchstart", "keydown", "change"].forEach(eventName => {
+    comparisonSlider.addEventListener(eventName, cancelComparisonHint, { passive: true });
+  });
+
+  function startComparisonHint() {
+    if (hintStarted || hintCancelled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    hintStarted = true;
+    comparisonFrame.classList.add("is-hinting");
+    [38, 62, 50].forEach((position, index) => {
+      hintTimers.push(window.setTimeout(() => {
+        if (!hintCancelled) {
+          comparisonSlider.value = String(position);
+          updateComparison();
+        }
+      }, 100 + index * 550));
+    });
+    hintTimers.push(window.setTimeout(() => {
+      comparisonFrame.classList.remove("is-hinting");
+      hintTimers = [];
+    }, 100 + 3 * 550));
+  }
+
+  if ("IntersectionObserver" in window) {
+    const comparisonObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        startComparisonHint();
+        comparisonObserver.disconnect();
+      }
+    }, { threshold: 0.35 });
+    comparisonObserver.observe(comparisonFrame);
+  } else {
+    const startHintWhenVisible = () => {
+      const bounds = comparisonFrame.getBoundingClientRect();
+      if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+        startComparisonHint();
+        window.removeEventListener("scroll", startHintWhenVisible);
+      }
+    };
+    window.addEventListener("scroll", startHintWhenVisible, { passive: true });
+    startHintWhenVisible();
+  }
+
+  // Hero image crossfade + Ken Burns transition
+  const slides = [...document.querySelectorAll(".hero-slide")];
+  const dots = [...document.querySelectorAll(".slide-dots button")];
+  let idx = 0;
+
+  function showSlide(next) {
+    slides[idx].classList.remove("active");
+    dots[idx].classList.remove("active");
+    idx = (next + slides.length) % slides.length;
+    slides[idx].classList.add("active");
+    dots[idx].classList.add("active");
+  }
+
+  dots.forEach(btn => btn.addEventListener("click", () => showSlide(Number(btn.dataset.slide))));
+  setInterval(() => showSlide(idx + 1), 4500);
 </script>
 </body>
 </html>
